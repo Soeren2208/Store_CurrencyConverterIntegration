@@ -1,0 +1,10 @@
+POST http://localhost:8080/store/supplier
+Content-Type: application/json
+
+{
+    "name": "Schwerk",
+    "street": "Benquestraße 40",
+    "postcode": "28209",
+    "city": "Bremen",
+    "phone": "01637122015"
+}
