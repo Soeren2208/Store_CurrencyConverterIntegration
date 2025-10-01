@@ -28,21 +28,18 @@ public class ArticleController {
         List<ArticleEntity> articles = this.service.readAll();
         List<GetArticleDto> list = new LinkedList<>();
         for (ArticleEntity article: articles) {
-            list.add(this.mappingService.mapArticleToGetArticleDto(article, "EUR", article.getPrice()));
+            list.add(this.mappingService.mapArticleToGetArticleDto(article, "EUR"));
         }
         return new ResponseEntity<>(list, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<GetArticleDto> getArticleById(@RequestParam(required = false) String currencyCode, @PathVariable Long id) {
-        GetArticleDto dto;
+    public ResponseEntity<GetArticleDto> getArticleById(@RequestParam(name = "currencyCode", defaultValue = "EUR") String currencyCode, @PathVariable Long id) {
         ArticleEntity article = this.service.readById(id);
-        if(currencyCode != null){
+        GetArticleDto dto = this.mappingService.mapArticleToGetArticleDto(article, currencyCode);
+        if(!currencyCode.equals("EUR")){
             double actualPrice = this.exchangerateService.convert("EUR", currencyCode, article.getPrice());
-            dto = this.mappingService.mapArticleToGetArticleDto(article, currencyCode, actualPrice );
-        }
-        else{
-            dto = this.mappingService.mapArticleToGetArticleDto(article, "EUR", article.getPrice());
+            dto.setPrice(actualPrice);
         }
         return new ResponseEntity<>(dto, HttpStatus.OK);
     }
@@ -51,7 +48,7 @@ public class ArticleController {
     public ResponseEntity<GetArticleDto> createArticle(@PathVariable Long supplierId, @Valid @RequestBody final AddArticleDto dto){
         ArticleEntity article= this.mappingService.mapAddArticleDtoToArticle(dto);
         article = this.service.createBySupplierId(supplierId, article);
-        GetArticleDto request = this.mappingService.mapArticleToGetArticleDto(article, "EUR", article.getPrice());
+        GetArticleDto request = this.mappingService.mapArticleToGetArticleDto(article, "EUR");
         return new ResponseEntity<>(request, HttpStatus.CREATED);
     }
 }

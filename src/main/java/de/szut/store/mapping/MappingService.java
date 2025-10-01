@@ -62,11 +62,11 @@ public class MappingService {
         return entity;
     }
 
-    public GetArticleDto mapArticleToGetArticleDto(ArticleEntity entity, String currency, double price){
+    public GetArticleDto mapArticleToGetArticleDto(ArticleEntity entity, String currency){
         GetArticleDto dto = new GetArticleDto();
         dto.setAid(entity.getAid());
         dto.setDesignation(entity.getDesignation());
-        dto.setPrice(price);
+        dto.setPrice(entity.getPrice());
         dto.setCurrency(currency);
         return dto;
     }
