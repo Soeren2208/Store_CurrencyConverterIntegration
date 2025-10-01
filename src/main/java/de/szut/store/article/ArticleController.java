@@ -15,12 +15,10 @@ import java.util.List;
 public class ArticleController {
     private final ArticleService service;
     private final MappingService mappingService;
-    private final ExchangerateService exchangerateService;
 
-    public ArticleController(ArticleService service, MappingService mappingService, ExchangerateService exchangerateService) {
+    public ArticleController(ArticleService service, MappingService mappingService) {
         this.service = service;
         this.mappingService = mappingService;
-        this.exchangerateService = exchangerateService;
     }
 
     @GetMapping()
@@ -35,12 +33,7 @@ public class ArticleController {
 
     @GetMapping("/{id}")
     public ResponseEntity<GetArticleDto> getArticleById(@RequestParam(name = "currencyCode", defaultValue = "EUR") String currencyCode, @PathVariable Long id) {
-        ArticleEntity article = this.service.readById(id);
-        GetArticleDto dto = this.mappingService.mapArticleToGetArticleDto(article, currencyCode);
-        if(!currencyCode.equals("EUR")){
-            double actualPrice = this.exchangerateService.convert("EUR", currencyCode, article.getPrice());
-            dto.setPrice(actualPrice);
-        }
+        GetArticleDto dto = this.service.getArticle(id, currencyCode);
         return new ResponseEntity<>(dto, HttpStatus.OK);
     }
 
