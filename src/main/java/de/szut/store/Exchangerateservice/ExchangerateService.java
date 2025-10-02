@@ -1,6 +1,7 @@
 package de.szut.store.Exchangerateservice;
 
 import de.szut.store.exceptionhandling.CurrencyCodeNotFoundException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
@@ -10,8 +11,12 @@ import org.springframework.web.client.RestTemplate;
 public class ExchangerateService {
 
     private RestTemplate restTemplate;
-    private final String url = "https://api.exchangerate.host/";
-    private final String apiKey = "1a57e687fa9efaca304361e66610fdce";
+
+    @Value("${exchangerate.api.url}")
+    private String url;
+
+    @Value("${exchangerate.api.key}")
+    private String apiKey;
 
     public ExchangerateService(RestTemplateBuilder restTemplateBuilder) {
         this.restTemplate = restTemplateBuilder.build();

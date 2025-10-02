@@ -38,14 +38,6 @@ public class ArticleService {
         return dto;
     }
 
-    public ArticleEntity readByDesignation(String designation){
-        ArticleEntity article = this.repository.findByDesignation(designation);
-        if(article == null){
-            new ResourceNotFoundException("Article not found on : "+ designation);
-        }
-        return article;
-    }
-
     public ArticleEntity createBySupplierId(long supplierId, ArticleEntity article) {
         SupplierEntity supplier = this.supplierService.readById(supplierId);
         article.setSupplier(supplier);
